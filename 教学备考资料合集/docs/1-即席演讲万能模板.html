@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3分钟即席演讲 · 通用答案模板</title>
+<style>
+:root{
+  --ink:#1a2433;--ink-soft:#4a5568;--ink-mute:#718096;
+  --bg:#f4f6f9;--card:#fff;--line:#e2e8f0;
+  --navy:#1e3a5f;--navy2:#2c5282;--accent:#dd6b20;
+  --a:#2b6cb0;--a-bg:#ebf4ff;--b:#2f855a;--b-bg:#edf9f1;
+  --c:#6b46c1;--c-bg:#f3edff;--d:#c05621;--d-bg:#fff3e8;--e:#2c7a7b;--e-bg:#e8f7f6;
+  --shadow:0 1px 3px rgba(16,42,67,.06),0 8px 24px rgba(16,42,67,.05);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.8;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px 80px}
+
+.hero{background:linear-gradient(135deg,#1e3a5f 0%,#2c5282 55%,#2b6cb0 100%);color:#fff;padding:48px 24px 40px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-90px;top:-90px;width:320px;height:320px;border-radius:50%;background:rgba(255,255,255,.06)}
+.hero .inner{max-width:1080px;margin:0 auto;position:relative;z-index:1}
+.kicker{font-size:13px;letter-spacing:3px;opacity:.8;font-weight:600}
+.hero h1{font-size:36px;line-height:1.3;margin:10px 0 10px;font-weight:800}
+.hero .sub{font-size:15px;opacity:.93;max-width:780px}
+.usage{margin-top:22px;background:rgba(0,0,0,.16);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:14px 20px;font-size:14px}
+.usage b{color:#ffd58a}
+
+.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .inner{max-width:1080px;margin:0 auto;padding:0 24px;display:flex;gap:4px;overflow-x:auto}
+.nav a{white-space:nowrap;padding:13px 14px;font-size:13.5px;color:var(--ink-soft);text-decoration:none;font-weight:600;border-bottom:2px solid transparent}
+.nav a:hover{color:var(--navy2);border-bottom-color:var(--navy2)}
+
+section{margin-top:44px;scroll-margin-top:64px}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:18px}
+.sec-num{font-size:13px;font-weight:800;color:#fff;background:var(--navy);width:28px;height:28px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.sec-head h2{font-size:22px;font-weight:800;color:var(--navy)}
+.sec-head .note{font-size:13px;color:var(--ink-mute);margin-left:auto}
+
+.howto{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 24px;box-shadow:var(--shadow);font-size:14.5px;color:var(--ink-soft)}
+.howto b{color:var(--navy)}
+.howto .step{display:inline-block;background:#edf2f7;color:var(--navy2);font-weight:700;padding:3px 10px;border-radius:6px;margin:0 2px}
+
+.table-wrap{overflow-x:auto;border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--card);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+th{background:var(--navy);color:#fff;text-align:left;padding:11px 14px;font-weight:700;font-size:13px}
+td{padding:11px 14px;border-top:1px solid var(--line);color:var(--ink-soft);vertical-align:top}
+tr:nth-child(even) td{background:#fafcfe}
+td b{color:var(--ink)}
+td a{color:var(--navy2);font-weight:700}
+
+.type{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:24px;overflow:hidden;box-shadow:var(--shadow)}
+.type-head{padding:16px 22px;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line)}
+.badge{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800;color:#fff;flex:0 0 auto}
+.type-head h3{font-size:17px;font-weight:800}
+.type-head .sig{font-size:12.5px;color:var(--ink-mute);margin-top:2px}
+.tA .badge{background:var(--a)}.tA .type-head{background:var(--a-bg)}
+.tB .badge{background:var(--b)}.tB .type-head{background:var(--b-bg)}
+.tC .badge{background:var(--c)}.tC .type-head{background:var(--c-bg)}
+.tD .badge{background:var(--d)}.tD .type-head{background:var(--d-bg)}
+.tE .badge{background:var(--e)}.tE .type-head{background:var(--e-bg)}
+.type-body{padding:20px 22px}
+
+.blk-label{font-size:12px;font-weight:800;letter-spacing:1px;color:var(--accent);margin:4px 0 8px;display:flex;align-items:center;gap:8px}
+.blk-label::after{content:"";flex:1;height:1px;background:var(--line)}
+
+.tpl{background:#f7f9fc;border:1px dashed #cbd5e0;border-radius:12px;padding:18px 20px;font-size:14px;color:#2d3748;line-height:2.1}
+.tpl p{margin-bottom:10px}
+.tpl p:last-child{margin-bottom:0}
+.fill{background:#fff3d6;color:#a24b00;font-weight:700;padding:1px 5px;border-radius:4px;border-bottom:1px solid #f6ad55}
+.tpl .lead{font-weight:700;color:var(--navy2)}
+
+.answer{margin-top:18px;background:#fbfcfe;border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.answer-cap{font-size:12.5px;font-weight:800;color:var(--navy);margin-bottom:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.answer p{font-size:14px;color:#2d3748;line-height:2;margin-bottom:11px;text-indent:2em}
+.answer p:last-child{margin-bottom:0}
+.answer .say{color:var(--navy2);font-weight:700}
+
+.mini-note{margin-top:12px;font-size:12.5px;color:var(--ink-mute);background:#f7f9fc;padding:8px 12px;border-radius:8px}
+.mini-note b{color:var(--navy2)}
+
+.gold{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gold .g{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 18px;font-size:13.5px;color:var(--ink-soft);box-shadow:var(--shadow)}
+.gold .g b{color:var(--accent)}
+
+footer{margin-top:48px;text-align:center;font-size:12px;color:var(--ink-mute)}
+@media(max-width:820px){.gold{grid-template-columns:1fr}.hero h1{font-size:28px}.sec-head{flex-wrap:wrap}.sec-head .note{margin-left:0;width:100%}}
+@media print{body{background:#fff}.nav{display:none}.hero{padding:26px 20px}section{break-inside:avoid;margin-top:24px}.type,.howto{box-shadow:none}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="inner">
+    <div class="kicker">教师面试 · 3分钟即席问答 · 答案级模板</div>
+    <h1>通用答案模板：拿到题，填空就能答</h1>
+    <p class="sub">不是教你"怎么搭结构"，而是直接给你<span style="color:#ffd58a;font-weight:700">可以开口的答案话术</span>。每类一套填空模板 + 一篇可直接念的成品答案。</p>
+    <div class="usage">用法：<b>① 看问题判类型 → ② 打开对应模板 → ③ 把 <span style="color:#ffd58a">【橙色空】</span> 换成你的内容 → ④ 直接念</b>。整段答案约 600 字，正好 3 分钟。</div>
+  </div>
+</div>
+
+<div class="nav"><div class="inner">
+  <a href="#map">题型速查</a>
+  <a href="#A">A 理念阐释</a>
+  <a href="#B">B 做法策略</a>
+  <a href="#C">C 两难平衡</a>
+  <a href="#D">D 情境应变</a>
+  <a href="#E">E 自我成长</a>
+  <a href="#gold">万能金句</a>
+</div></div>
+
+<div class="wrap">
+
+<section id="map">
+  <div class="sec-head"><span class="sec-num">①</span><h2>题型速查：这道题该套哪套答案？</h2><span class="note">看关键词，对号入座</span></div>
+  <div class="table-wrap">
+  <table>
+    <tr><th style="width:120px">答案模板</th><th style="width:190px">问题里出现这些词</th><th>题库里的例子</th><th style="width:70px">跳转</th></tr>
+    <tr><td><b>A 理念阐释</b></td><td>如何理解 / 怎么看 / 谈谈对某句话的理解</td><td>"没有爱就没有教育"如何落地；如何理解"教育是点燃火焰"；教育的本质是心灵唤醒心灵</td><td><a href="#A">A ↓</a></td></tr>
+    <tr><td><b>B 做法策略</b></td><td>如何 / 怎样 / 通过什么方式</td><td>年轻教师如何适应岗位；如何提升课堂驾驭能力；如何提升家校沟通能力</td><td><a href="#B">B ↓</a></td></tr>
+    <tr><td><b>C 两难平衡</b></td><td>如何平衡 A 与 B / 如何处理两者关系</td><td>严与爱、分数与能力、个性与规则、减负与提质、发扬个性与遵守规则</td><td><a href="#C">C ↓</a></td></tr>
+    <tr><td><b>D 情境应变</b></td><td>当……时 / 遇到……怎么办 / 如何应对</td><td>学生误解你；教学突发情况；学生厌学情绪；有偿补课的诱惑</td><td><a href="#D">D ↓</a></td></tr>
+    <tr><td><b>E 自我成长</b></td><td>如何实现转变 / 突破 / 促进成长</td><td>新手到能手；突破职业瓶颈；通过教学反思促进成长；与时俱进实现职业升级</td><td><a href="#E">E ↓</a></td></tr>
+  </table>
+  </div>
+  <div class="howto" style="margin-top:16px">
+    <b>一句话记住用法：</b>问"怎么看"用 <span class="step">A</span>，问"怎么做"用 <span class="step">B</span>，问"怎么选"用 <span class="step">C</span>，问"出事了怎么办"用 <span class="step">D</span>，问"怎么变强"用 <span class="step">E</span>。
+  </div>
+</section>
+
+<section id="A">
+  <div class="type tA">
+    <div class="type-head"><div class="badge">A</div><div><h3>理念阐释类答案 —— "你怎么理解……？"</h3><div class="sig">通用答案：先重新定义 → 说三个为什么 → 给我的做法 → 金句收尾</div></div></div>
+    <div class="type-body">
+      <div class="blk-label">填空答案模板（把橙色部分换成具体内容）</div>
+      <div class="tpl">
+        <p>各位考官好。我理解，"<span class="fill">理念/关键词</span>"真正想说的，不是<span class="fill">大家常见的误解</span>，而是<span class="fill">你的核心解读</span>。</p>
+        <p><span class="lead">为什么这么说？</span></p>
+        <p>第一，<span class="fill">从学生角度看</span>——<span class="fill">一句话解释</span>。<br>
+        第二，<span class="fill">从教学角度看</span>——<span class="fill">一句话解释</span>。<br>
+        第三，<span class="fill">从时代/未来看</span>——<span class="fill">一句话解释</span>。</p>
+        <p><span class="lead">落到我的课堂上，</span>我会<span class="fill">具体做法一</span>；还会<span class="fill">具体做法二</span>。我记得<span class="fill">一个真实的小片段</span>，这件事让我更深地体会到<span class="fill">回扣观点</span>。</p>
+        <p>所以我想说，<span class="fill">金句</span>。这就是我对"<span class="fill">理念</span>"的理解，谢谢各位考官。</p>
+      </div>
+      <div class="answer">
+        <div class="answer-cap"><span>成品答案 · 题：如何理解"教育是点燃火焰，而非填满容器"？</span><span>约 600 字 / 3 分钟</span></div>
+        <p>各位考官好。我理解，"点燃火焰"与"填满容器"的区别，说到底就是"育人"和"灌知"的区别。叶芝说，教育不是注满一桶水，而是点燃一把火。这句话我特别认同。</p>
+        <p>为什么这么说呢？<span class="say">第一，从目标看</span>，"填满"追求的是知识装了多少，"点燃"追求的是学生想不想学。容器总有装满的一天，火焰却会蔓延。<span class="say">第二，从方式看</span>，"填满"是老师讲、学生记，学生是被动的；"点燃"是唤醒，学生自己要问、要想，是主动的。<span class="say">第三，从结果看</span>，"填满"给的是标准答案，"点燃"长的是独立思考。未来什么样谁也说不准，但好奇心不会过时。</p>
+        <p>那在我的课上怎么点燃？我很少直接给结论，而是用问题带着走。每节课我会留三分钟，让学生自己提一个问题。学生答错时，我常说"你这个思路很特别，我们一起验证一下"。我记得有个孩子，本来从不举手，有一次他提了个问题，我当着全班表扬了他。从那以后，他每节课都准备一个问题。那簇火苗，就是这样被护住的。</p>
+        <p>说到底，老师是提灯的人，但最好的提灯，是让学生自己成为光源。这就是我对这句话的理解。谢谢各位考官。</p>
+      </div>
+      <div class="mini-note"><b>套用提示：</b>换题时只改三处——开头重新定义关键词、中间三个角度、结尾那个小故事。比如换成"没有爱就没有教育"，把三个角度改成"学生感受到爱才会亲其师""爱是教育的润滑剂""没有爱教育就只剩训练"即可。</div>
+    </div>
+  </div>
+</section>
+
+<section id="B">
+  <div class="type tB">
+    <div class="type-head"><div class="badge">B</div><div><h3>做法策略类答案 —— "你打算怎么做？"</h3><div class="sig">通用答案：亮态度 → 拆三步（每步一个动作）→ 我的做法 → 预期效果</div></div></div>
+    <div class="type-body">
+      <div class="blk-label">填空答案模板</div>
+      <div class="tpl">
+        <p>各位考官好。面对"<span class="fill">任务/问题</span>"，我的答案是：<span class="fill">一句核心态度</span>。我把它拆成三步来做。</p>
+        <p><span class="lead">第一步，</span><span class="fill">阶段一</span>。<span class="fill">一个具体动作，比如听课、请教、列清单</span>。<br>
+        <span class="lead">第二步，</span><span class="fill">阶段二</span>。<span class="fill">一个具体动作，比如记录、复盘、实践</span>。<br>
+        <span class="lead">第三步，</span><span class="fill">阶段三</span>。<span class="fill">一个具体动作，比如总结、固化、形成风格</span>。</p>
+        <p><span class="lead">具体到我自己，</span>我会<span class="fill">给自己定一个可量化的小规则</span>，比如<span class="fill">每周做什么、每天做什么</span>。</p>
+        <p>我相信，只要<span class="fill">关键态度</span>，就一定能<span class="fill">预期效果</span>。谢谢各位考官。</p>
+      </div>
+      <div class="answer">
+        <div class="answer-cap"><span>成品答案 · 题：年轻教师如何快速适应岗位，实现从"新手"到"能手"的转变？</span><span>约 620 字 / 3 分钟</span></div>
+        <p>各位考官好。从"新手"到"能手"，我的答案是：快在方法，不在天赋。我把它拆成三步：模仿、反思、形成风格。</p>
+        <p><span class="say">第一步，模仿——站在别人的肩膀上。</span>刚入职时我每周听两节师傅的课，但我不看"教什么"，专门看"怎么处理难点"：他怎么导入、怎么提问、学生走神了怎么拉回来。我把这些记在一个本子上，慢慢就有了自己的工具箱。</p>
+        <p><span class="say">第二步，反思——把经验变成能力。</span>我坚持写教学日志，每节课后只写三个问题：哪里顺、哪里卡、下次怎么改。波斯纳说成长等于经验加反思，没有反思的经验，只是重复劳动。一学期下来，我写了二十多篇，那就是我最真实的成长。</p>
+        <p><span class="say">第三步，形成风格——从"像别人"到"做自己"。</span>等经验攒够了，我会融入自己的气质。有的老师幽默，有的严谨，而我更擅长用故事带学生进课堂。风格不是模仿来的，是实践里长出来的。</p>
+        <p>具体到我自己，第一学期我就给自己定了一条：每周听两节课、写一篇反思、磨一个课例。一学期下来，我的课堂明显不一样了。</p>
+        <p>新手和能手的差距，不是三五年，而是有没有把每一天都当修炼。保持学习、保持反思、保持热爱，转变自然水到渠成。谢谢各位考官。</p>
+      </div>
+      <div class="mini-note"><b>套用提示：</b>这类题最怕"空谈方法"。换题时把三步换成该题的具体阶段（如"提升家校沟通"可换成：摸清情况→主动沟通→建立机制），每步都必须落到一个"看得见的动作"。</div>
+    </div>
+  </div>
+</section>
+
+<section id="C">
+  <div class="type tC">
+    <div class="type-head"><div class="badge">C</div><div><h3>两难平衡类答案 —— "如何平衡 A 与 B？"</h3><div class="sig">通用答案：不二选一 → 承认矛盾 → 指出统一 → 给出兼顾方法</div></div></div>
+    <div class="type-body">
+      <div class="blk-label">填空答案模板</div>
+      <div class="tpl">
+        <p>各位考官好。在我看来，"<span class="fill">A</span>"和"<span class="fill">B</span>"从来不是二选一。我的态度很明确：既不<span class="fill">偏 A 的极端</span>，也不<span class="fill">偏 B 的极端</span>，而是让它们互相成全。</p>
+        <p>我不回避二者的矛盾——<span class="fill">承认张力：短期看确实有冲突</span>。但更深一层看，它们是统一的：<span class="fill">说出统一点，比如 A 是 B 的体检报告，B 是 A 的底气</span>。</p>
+        <p><span class="lead">那怎么兼顾呢？</span>我的做法是<span class="fill">具体方法，比如两条腿走路 / 分场景处理</span>。比如<span class="fill">举一个教学中的真实例子</span>。</p>
+        <p><span class="fill">金句，如"A 是给现在的交代，B 是给未来的礼物"</span>。这就是我的平衡之道，谢谢各位考官。</p>
+      </div>
+      <div class="answer">
+        <div class="answer-cap"><span>成品答案 · 题：如何平衡学生的"分数"与"能力"？</span><span>约 580 字 / 3 分钟</span></div>
+        <p>各位考官好。在我看来，分数和能力从来不是一道单选题。分数是能力的阶段性快照，能力是分数的长周期底气。真正的问题不是选谁，而是怎么让它们互相成全。</p>
+        <p>我从不回避二者的矛盾。短期看，应试训练确实提分快，能力培养见效慢，假装没矛盾是不诚实的。但更深一层看，它们其实是统一的：真正理解得越深，迁移得越准，分数自然不会差；而扎实的基础知识，本身就是能力的载体。分数是能力的体检报告，不是替代品。</p>
+        <p>那怎么兼顾？我的做法是两条腿走路：基础知识用精讲精练守住底线，高阶能力用探究任务拉高天花板。比如讲古诗，我不只让学生背诵默写，还让他们改写、辩论、联系现实。一节课下来，默写分没丢，理解和表达的能力却悄悄长出来了。</p>
+        <p>我常对学生说：分数是给现在的交代，能力是给未来的礼物。我愿意做那个既对得起成绩单、又对得起孩子未来的老师。这就是我的平衡之道。谢谢各位考官。</p>
+      </div>
+      <div class="mini-note"><b>套用提示：</b>"承认矛盾"这一步千万别省——它显得你务实。换题时只换 A、B 两个词和统一点，比如"严与爱"的统一点是"严是爱的边界，爱是严的出发点"。</div>
+    </div>
+  </div>
+</section>
+
+<section id="D">
+  <div class="type tD">
+    <div class="type-head"><div class="badge">D</div><div><h3>情境应变类答案 —— "遇到这种情况你怎么办？"</h3><div class="sig">通用答案：先稳住 → 再解决 → 后预防 → 配一个真实故事</div></div></div>
+    <div class="type-body">
+      <div class="blk-label">填空答案模板</div>
+      <div class="tpl">
+        <p>各位考官好。遇到"<span class="fill">情境/问题</span>"，我的第一反应不是<span class="fill">常见的错误反应，如急着辩解</span>，而是<span class="fill">正确的态度，如先看见孩子</span>。我会按三步来处理。</p>
+        <p><span class="lead">第一，稳住当下。</span>我会先<span class="fill">处理情绪/控制现场的动作</span>，因为<span class="fill">原因</span>。<br>
+        <span class="lead">第二，根本解决。</span>我会<span class="fill">查原因 + 沟通 + 处理的具体动作</span>。如果确实是我做得不妥，我会坦诚道歉——老师的道歉不会损害威信，反而会赢得尊重。<br>
+        <span class="lead">第三，长效预防。</span>我会<span class="fill">建立机制，如信箱、谈心时间、规则</span>，让问题不再重复。</p>
+        <p>我曾经<span class="fill">一个真实的经历</span>。<span class="fill">结局</span>。这件事让我相信，<span class="fill">一句升华</span>。谢谢各位考官。</p>
+      </div>
+      <div class="answer">
+        <div class="answer-cap"><span>成品答案 · 题：当学生误解你的行为时，如何化解矛盾？</span><span>约 600 字 / 3 分钟</span></div>
+        <p>各位考官好。面对学生的误解，我的第一反应不是赶紧澄清自己，而是先看见孩子。因为误解背后，往往藏着一个没被满足的需求。</p>
+        <p>我会分三步走。<span class="say">第一步，稳住当下。</span>当众辩解只会把误解变成对立，我会先接纳情绪："我看得出来你有点生气，愿意告诉我为什么吗？"先让对话发生。</p>
+        <p><span class="say">第二步，根本解决。</span>学生误解我，通常是三种情况：信息不对称、觉得被忽视、或者期望落空。我会耐心听，找到真正的症结再回应。如果确实是我做得不妥，我会坦诚道歉——老师的道歉不会损害威信，反而会赢得尊重。</p>
+        <p><span class="say">第三步，长效预防。</span>我会在班里设一个"悄悄话信箱"，还有固定的谈心时间，让沟通常态化，让误解在萌芽时就被消化。</p>
+        <p>我曾经遇到一个孩子，因为我当众提醒他而抵触我。课后我单独问他，才知道他是觉得"被针对"、丢了面子。我向他说明规则对所有人一致，也为我的语气道了歉。从那以后，他反而成了最愿意找我聊天的人。</p>
+        <p>教育是一门慢艺术，误解是难免的插曲。但当孩子感到被看见、被尊重，误解终会散去，信任反而更牢。谢谢各位考官。</p>
+      </div>
+      <div class="mini-note"><b>套用提示：</b>场景变了，三步顺序不变。突发情况题把"第一步"换成"先确保安全、稳定秩序"；厌学情绪题把"第一步"换成"先接纳情绪、不贴标签"。<b>务必准备 2—3 个自己的真实小故事</b>，这是这类题的得分点。</div>
+    </div>
+  </div>
+</section>
+
+<section id="E">
+  <div class="type tE">
+    <div class="type-head"><div class="badge">E</div><div><h3>自我成长类答案 —— "你如何实现这种成长？"</h3><div class="sig">通用答案：重新定义问题 → 认知/行动/沉淀三层 → 我的工具 → 金句</div></div></div>
+    <div class="type-body">
+      <div class="blk-label">填空答案模板</div>
+      <div class="tpl">
+        <p>各位考官好。关于"<span class="fill">成长目标</span>"，我的答案是：靠<span class="fill">核心方法，如反思/阅读/实践</span>把它变成日常，而不是靠一时的热情。</p>
+        <p><span class="lead">第一，认知上，</span><span class="fill">重新定义问题，找到真正的短板</span>。<br>
+        <span class="lead">第二，行动上，</span><span class="fill">具体抓手，比如三问法、清单、固定动作</span>。<br>
+        <span class="lead">第三，沉淀上，</span><span class="fill">形成闭环，比如把结论变成下一次的具体改变</span>。</p>
+        <p><span class="lead">我自己</span>有一个<span class="fill">个人工具，如三栏反思本、阅读清单</span>。<span class="fill">一句话描述它带来的变化</span>。</p>
+        <p><span class="fill">金句，如"成长等于经验加反思"</span>。我愿意做那个<span class="fill">形象化表达，如不断回头看的人</span>。谢谢各位考官。</p>
+      </div>
+      <div class="answer">
+        <div class="answer-cap"><span>成品答案 · 题：作为教师，如何通过教学反思促进专业成长？</span><span>约 590 字 / 3 分钟</span></div>
+        <p>各位考官好。我理解的教学反思，不是课后的自我检讨，而是教师的第二备课——它把一节课的结束，变成下一节课的开始。</p>
+        <p>我反思有三个原则。<span class="say">第一，要有抓手，不能凭感觉。</span>我的抓手是"三问法"：目标达成了吗？学生真的懂了吗？哪里还能更好？用问题带着反思，才不会流于形式。</p>
+        <p><span class="say">第二，要有证据，不能靠记忆。</span>我会回看课堂录像、翻学生作业、收匿名反馈。有时候我以为讲清楚了，作业却告诉我他们没懂。是证据让我看清了自己的盲区。</p>
+        <p><span class="say">第三，要有闭环，不能停在纸面。</span>反思的价值在改进。我会把每次的结论变成下节课的一个具体改变——哪怕只是换个导入、多留一分钟思考。微小的迭代，累积起来就是能力的跃迁。</p>
+        <p>我自己有个"三栏反思本"：左边写预设，中间写实况，右边写改进。一个学期翻下来，那些红笔标注的改进，就是我看得见的成长轨迹。</p>
+        <p>波斯纳说，教师的成长等于经验加反思。我愿意做那个不断回头看的人，因为每一次回望，都是为了更好地向前。谢谢各位考官。</p>
+      </div>
+      <div class="mini-note"><b>套用提示：</b>成长类题目藏着一个隐藏考点——"你是不是一个持续进步的人"。所以一定要给出<b>具体工具</b>（反思本、成长档案、阅读清单），比空谈理念得分高得多。</div>
+    </div>
+  </div>
+</section>
+
+<section id="gold">
+  <div class="sec-head"><span class="sec-num">⑥</span><h2>万能收尾金句（五套模板通用）</h2><span class="note">填到每套的结尾处</span></div>
+  <div class="gold">
+    <div class="g"><b>雅斯贝尔斯：</b>教育是一棵树摇动另一棵树，一朵云推动另一朵云，一个灵魂唤醒另一个灵魂。</div>
+    <div class="g"><b>陶行知：</b>捧着一颗心来，不带半根草去。／学高为师，身正为范。</div>
+    <div class="g"><b>叶芝：</b>教育不是注满一桶水，而是点燃一把火。</div>
+    <div class="g"><b>波斯纳：</b>教师的成长等于经验加反思。</div>
+    <div class="g"><b>自创：</b>分数是给现在的交代，能力是给未来的礼物。</div>
+    <div class="g"><b>自创：</b>老师是提灯的人，但最好的提灯，是让学生自己成为光源。</div>
+  </div>
+</section>
+
+<footer>教师面试 · 3分钟即席问答通用答案模板 ｜ 填空即答，答案层面</footer>
+
+</div>
+<script data-tabbridge="1">
+(function(){
+  var params = new URLSearchParams(location.search);
+  var docId = params.get('doc') || 'doc';
+  var cancelReapply = false;
+  ['wheel','touchstart','keydown','pointerdown'].forEach(function(ev){
+    window.addEventListener(ev, function(){ cancelReapply = true; }, {passive:true});
+  });
+  function metrics(){
+    var d = document.documentElement, b = document.body;
+    var y = window.pageYOffset || d.scrollTop || b.scrollTop || 0;
+    var max = Math.max(d.scrollHeight, b.scrollHeight, d.offsetHeight, b.offsetHeight, window.innerHeight) - window.innerHeight;
+    return { y: Math.max(0, y), max: Math.max(0, max) };
+  }
+  function post(type, extra){
+    try{
+      if(!window.parent || window.parent === window) return;
+      var msg = { __tabhost:1, type:type, doc:docId };
+      if(extra) for(var k in extra) msg[k] = extra[k];
+      window.parent.postMessage(msg, '*');
+    }catch(e){}
+  }
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if(ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function(){
+      ticking = false;
+      var m = metrics();
+      post('scroll', { y:m.y, max:m.max });
+    });
+  }, {passive:true});
+  window.addEventListener('resize', function(){
+    var m = metrics(); post('scroll', { y:m.y, max:m.max });
+  });
+  window.addEventListener('message', function(e){
+    var d = e.data;
+    if(!d || d.__tabhost !== 1 || d.type !== 'restore' || d.doc !== docId) return;
+    var target = Math.max(0, Math.min(Number(d.y) || 0, metrics().max));
+    cancelReapply = false;
+    window.scrollTo(0, target);
+    setTimeout(function(){
+      if(!cancelReapply && Math.abs((window.pageYOffset || 0) - target) > 2) window.scrollTo(0, target);
+    }, 200);
+  });
+  window.addEventListener('load', function(){
+    post('ready', {});
+  });
+  if(document.readyState === 'complete'){ post('ready', {}); }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>教学备考资料合集 · 跨设备进度同步</title>
+<style>
+:root{
+  --bar:#1e3a5f;--bar2:#2c5282;--line:rgba(255,255,255,.2);
+  --txt:#eef4fb;--muted:#cbd5e0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,BlinkMacSystemFont,sans-serif;
+  background:var(--bar);color:var(--txt);overflow:hidden;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+header{flex:0 0 auto;background:var(--bar);border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(10,25,45,.3);position:relative;z-index:2}
+.hd-top{display:flex;align-items:center;gap:10px;padding:8px 16px 4px;flex-wrap:wrap}
+.logo{font-size:14px;font-weight:800;color:#fff;letter-spacing:.4px;white-space:nowrap}
+.logo span{font-size:11.5px;font-weight:500;color:var(--muted);margin-left:9px;letter-spacing:0}
+.grow{flex:1}
+.sync{display:flex;align-items:center;gap:6px}
+.sync-label{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.sync input{width:108px;padding:4px 9px;border:1px solid var(--line);border-radius:6px;background:rgba(255,255,255,.1);
+  color:#fff;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;outline:none;font-family:inherit}
+.sync input:focus{border-color:#ffd58a}
+.sync input::placeholder{color:rgba(255,255,255,.45);font-weight:500;letter-spacing:0}
+.sync-btn,.reset{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:6px;
+  padding:5px 10px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit;transition:.16s;white-space:nowrap}
+.sync-btn:hover,.reset:hover{border-color:#ffd58a;color:#ffd58a}
+.sync-btn.primary{border-color:rgba(255,213,138,.6);color:#ffd58a}
+.sync-status{font-size:11px;color:#9ae6b4;white-space:nowrap;min-width:42px}
+.sync-status.off{color:#feb2b2}
+.tip{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.tabs{display:flex;gap:8px;padding:6px 12px 0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tab{position:relative;display:flex;align-items:center;gap:9px;flex:0 0 auto;min-width:222px;
+  padding:10px 14px 13px;border:1px solid var(--line);border-bottom:1px solid var(--line);
+  border-radius:10px 10px 0 0;background:var(--bar2);color:var(--muted);cursor:pointer;
+  text-align:left;font-family:inherit;transition:background .16s,color .16s;overflow:hidden}
+.tab:hover{background:#34567c;color:var(--txt)}
+.tab.active{background:#fff;color:#0f172a;border-bottom-color:#fff}
+.dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto;background:#ffd58a}
+.tab-txt{display:flex;flex-direction:column;line-height:1.35;min-width:0}
+.tab-txt b{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tab-txt small{font-size:10.5px;opacity:.72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pct{margin-left:auto;font-size:11px;font-weight:700;opacity:.85;font-variant-numeric:tabular-nums;padding-left:6px}
+.pbar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.04)}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd58a,#dd6b20);transition:width .18s linear}
+.tab:not(.active) .pbar i{opacity:.6}
+.stage{flex:1;position:relative;background:#fff;min-height:0}
+.frame{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff;visibility:hidden;pointer-events:none}
+.frame.active{visibility:visible;pointer-events:auto}
+@media(max-width:900px){.tip{display:none}.logo span{display:none}}
+@media(max-width:620px){
+  .hd-top{padding:7px 10px 3px;gap:6px}
+  .logo{font-size:12.5px}
+  .sync{order:3;width:100%;justify-content:flex-start}
+  .sync input{width:100px}
+  .tab{min-width:150px;padding:9px 10px 12px;gap:6px}
+  .tab-txt b{font-size:12px}
+  .tab-txt small{display:none}
+  .pct{font-size:10px}
+  .reset{font-size:10.5px;padding:4px 8px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hd-top">
+    <div class="logo">教学备考资料合集<span>三份文档 · 跨设备进度同步</span></div>
+    <div class="grow"></div>
+    <div class="tip">输入同一同步码，手机与电脑进度自动一致</div>
+    <div class="sync">
+      <span class="sync-label">同步码</span>
+      <input id="syncCode" maxlength="12" placeholder="同步码" autocomplete="off" spellcheck="false">
+      <button class="sync-btn primary" id="syncApply">应用</button>
+      <button class="sync-btn" id="syncNew" title="生成新同步码">新码</button>
+      <span class="sync-status" id="syncStatus">本地</span>
+    </div>
+  </div>
+  <div class="tabs" id="tabs" role="tablist"></div>
+</header>
+
+<div class="stage" id="stage"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  var DOCS = [
+    {id:'exam800',  label:'备考预测 · 800 题', sub:'单选 / 多选 / 判断 / 填空', file:'docs/3-备考预测800题.html'},
+    {id:'speech60', label:'小学语文 60 题演讲稿', sub:'师德 · 理念 · 成长', file:'docs/2-小学语文60题演讲稿.html'},
+    {id:'template', label:'即席演讲万能模板', sub:'五大题型 · 填空即答', file:'docs/1-即席演讲万能模板.html'},
+    {id:'wrong',    label:'错题集', sub:'按题型与板块 · 多轮重做', file:'docs/3-备考预测800题.html', query:'mode=wrong'}
+  ];
+
+  var ENV = 'lin-d4gjkkfz8196f9184';
+  var PUB = 'eyJhbGciOiJSUzI1NiIsImtpZCI6Ijk3NTgzZWUyLThkZDctNDcxOC1hMzMxLTUwMjIzZDM4MDczMiJ9.eyJpc3MiOiJodHRwczovL2xpbi1kNGdqa2tmejgxOTZmOTE4NC5hcC1zaGFuZ2hhaS50Y2ItYXBpLnRlbmNlbnRjbG91ZGFwaS5jb20iLCJzdWIiOiJhbm9uIiwiYXVkIjoibGluLWQ0Z2pra2Z6ODE5NmY5MTg0IiwiZXhwIjo0MTAxNDI5MTA2LCJpYXQiOjE3OTc3NDU5MDYsIm5vbmNlIjoiY0o5N0pPSHpRM3VhWkE0cmtGRnFpUSIsImF0X2hhc2giOiJjSjk3Sk9IelEzdWFaQTRya0ZGcWlRIiwibmFtZSI6IkFub255bW91cyIsInNjb3BlIjoiYW5vbnltb3VzIiwicHJvamVjdF9pZCI6Imxpbi1kNGdqa2tmejgxOTZmOTE4NCIsIm1ldGEiOnsicGxhdGZvcm0iOiJQdWJsaXNoYWJsZUtleSJ9LCJyb2xlIjoiYW5vbiIsImlzX2Fub255bW91cyI6dHJ1ZSwiYXBwX21ldGFkYXRhIjp7InByb3ZpZGVyIjoiYW5vbnltb3VzIiwicHJvdmlkZXJzIjpbImFub255bW91cyJdfSwidXNlcl9tZXRhZGF0YSI6eyJuYW1lIjoiQW5vbnltb3VzIn0sInVzZXJfdHlwZSI6IiIsImNsaWVudF90eXBlIjoiY2xpZW50X3VzZXIiLCJpc19zeXN0ZW1fYWRtaW4iOmZhbHNlfQ.k4Hg4GQKgleldw37rCaaE2FwABsw3pxKfpFr1nQHTRwlHXiUZzAYzV4wyEKT7xvx7vYreyRVwAeBvyxL4aKDQDHdPB_DBsuFNKXG5UWIlRVjrsNwkcR2TojpFLVVzOJiemBmoH1Ux9rh1-hPM1mh5F2eAjilN72raZt_8-xzM53_U_WfT6KxJzZ6uy8M75a1KhhUrwptZryli3oVQQ3q5ViThmvssNo9bMNo6-0NSQiq-QQuVxPHsVkGAKPGrWxNd5UONRgn1r85bQ5WHdSR0pWSM0Mkz6ASLx7Zy9YLY3F7KSzjGUGqSwVW593t1hhMS6TzdmIil8OtYiQLAjcH8g';
+  var API = 'https://' + ENV + '.api.tcloudbasegateway.com/v1/rdb/rest/reading_progress';
+
+  var KEY = 'jy.tabbed.docs.v3';
+  var CODE_KEY = 'jy.sync.code.v3';
+  var QVER = 2;
+  function validWrong(w){ return !!(w && typeof w === 'object' && w.v === QVER); }
+  var state = {active:'exam800', pos:{}, wrong:{v:QVER, rounds:[[]],attempts:{},results:{}}, ts:0};
+  var code = '';
+  var suppressPush = false;
+
+  function genCode(){
+    var s='ABCDEFGHJKLMNPQRSTUVWXYZ23456789', out='';
+    for(var i=0;i<8;i++) out += s.charAt(Math.floor(Math.random()*s.length));
+    return out;
+  }
+  function validId(id){ return DOCS.some(function(d){return d.id === id;}); }
+
+  try{
+    var raw = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if(raw && typeof raw === 'object'){
+      if(typeof raw.active === 'string') state.active = raw.active;
+      if(raw.pos && typeof raw.pos === 'object') state.pos = raw.pos;
+      if(validWrong(raw.wrong)) state.wrong = raw.wrong;
+      state.ts = Number(raw.ts) || 0;
+    }
+  }catch(e){}
+  if(!validId(state.active)) state.active = DOCS[0].id;
+  var storedCode = '';
+  try{ storedCode = localStorage.getItem(CODE_KEY) || ''; }catch(e){}
+  var qm = location.search.match(/[?&]code=([^&]+)/);
+  var urlCode = '';
+  if(qm){ try{ urlCode = decodeURIComponent(qm[1]).toUpperCase(); }catch(e){} }
+  var needsLocalReset = false;
+  if(urlCode){
+    code = urlCode;
+    if(storedCode && storedCode !== code) needsLocalReset = true;
+  }else if(storedCode){ code = storedCode; }
+  else { code = genCode(); }
+  try{ localStorage.setItem(CODE_KEY, code); }catch(e){}
+
+  var tabsEl = document.getElementById('tabs');
+  var stageEl = document.getElementById('stage');
+  var codeInput = document.getElementById('syncCode');
+  var statusEl = document.getElementById('syncStatus');
+  var recs = {};
+  codeInput.value = code;
+
+  DOCS.forEach(function(d){
+    var btn = document.createElement('button');
+    btn.className = 'tab';
+    btn.type = 'button';
+    btn.setAttribute('role', 'tab');
+    btn.setAttribute('aria-selected', 'false');
+    btn.dataset.id = d.id;
+    btn.innerHTML =
+      '<span class="dot"></span>' +
+      '<span class="tab-txt"><b>' + d.label + '</b><small>' + d.sub + '</small></span>' +
+      '<span class="pct">0%</span>' +
+      '<span class="pbar"><i></i></span>';
+    btn.addEventListener('click', function(){ activate(d.id); });
+    tabsEl.appendChild(btn);
+
+    var frame = document.createElement('iframe');
+    frame.className = 'frame';
+    frame.title = d.label;
+    frame.setAttribute('scrolling', 'yes');
+    frame.src = d.file + '?' + (d.query ? d.query + '&' : '') + 'doc=' + encodeURIComponent(d.id);
+    stageEl.appendChild(frame);
+
+    recs[d.id] = {btn:btn, frame:frame, bar:btn.querySelector('.pbar i'), pct:btn.querySelector('.pct')};
+  });
+
+  function setStatus(text, off){
+    statusEl.textContent = text;
+    statusEl.className = 'sync-status' + (off ? ' off' : '');
+  }
+
+  function renderOne(id){
+    var p = 0;
+    if(id === 'wrong'){
+      var q = state.wrong || {};
+      var rounds = q.rounds || [];
+      if(rounds.length){
+        var cur = 0;
+        for(var i=0;i<rounds.length;i++){
+          var arr = rounds[i] || [], atts = (q.attempts || {})[i] || {};
+          if(arr.length && arr.some(function(x){return !atts[x];})){ cur = i; break; }
+        }
+        var total = rounds[cur] || [];
+        var fin = (q.attempts || {})[cur] || {};
+        p = total.length ? Math.min(100, Math.round(Object.keys(fin).length / total.length * 100)) : 0;
+      }
+    }else{
+      var e = state.pos[id] || {};
+      var y = Math.max(0, Number(e.y) || 0);
+      var max = Math.max(0, Number(e.max) || 0);
+      p = max > 0 ? Math.min(100, Math.round(y / max * 100)) : 0;
+    }
+    recs[id].bar.style.width = p + '%';
+    recs[id].pct.textContent = p + '%';
+  }
+  function renderAll(){ DOCS.forEach(function(d){ renderOne(d.id); }); }
+
+  function saveLocal(){
+    try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){}
+  }
+
+  function restoreFrames(){
+    suppressPush = true;
+    Object.keys(recs).forEach(function(k){
+      var e = state.pos[k] || {};
+      try{
+        recs[k].frame.contentWindow.postMessage({__tabhost:1, type:'restore', doc:k, y:Math.max(0, Number(e.y)||0)}, '*');
+      }catch(err){}
+    });
+    setTimeout(function(){ suppressPush = false; }, 800);
+  }
+
+  function sendQuizData(){
+    ['exam800','wrong'].forEach(function(k){
+      try{
+        recs[k].frame.contentWindow.postMessage({__tabhost:1, type:'syncData', doc:k, quiz:state.wrong}, '*');
+      }catch(err){}
+    });
+  }
+
+  var ignoreWrongUntil = 0;
+  function reloadFrames(){
+    Object.keys(recs).forEach(function(k){
+      try{ recs[k].frame.contentWindow.location.reload(); }catch(err){}
+    });
+  }
+  function clearLocalProgress(){
+    state.pos = {};
+    state.wrong = {v:QVER, rounds:[[]], attempts:{}, results:{}};
+    state.active = DOCS[0].id;
+    state.ts = 0;
+    try{ localStorage.removeItem('jy.exam.quiz.v1'); }catch(e){}
+    try{ localStorage.removeItem('jy.exam.quiz.v2'); }catch(e){}
+    saveLocal();
+    ignoreWrongUntil = Date.now() + 2500;
+    renderAll();
+    reloadFrames();
+  }
+  function applyCode(newCode, resetLocal){
+    code = newCode;
+    codeInput.value = code;
+    try{ localStorage.setItem(CODE_KEY, code); }catch(e){}
+    try{ history.replaceState(null, '', location.pathname + '?code=' + encodeURIComponent(code)); }catch(e){}
+    if(resetLocal) clearLocalProgress();
+    state.ts = 0;
+    cloudPull();
+  }
+
+  function activate(id, silent){
+    state.active = id;
+    Object.keys(recs).forEach(function(k){
+      var on = (k === id);
+      recs[k].btn.classList.toggle('active', on);
+      recs[k].frame.classList.toggle('active', on);
+      recs[k].btn.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    if(!silent){
+      state.ts = Date.now();
+      saveLocal();
+      schedulePush();
+    }
+  }
+
+  var pushTimer = null;
+  function schedulePush(){
+    if(pushTimer) clearTimeout(pushTimer);
+    pushTimer = setTimeout(cloudPush, 1200);
+  }
+
+  function cloudPush(){
+    state.ts = Date.now();
+    saveLocal();
+    var body = {sync_code:code, active:state.active, pos:state.pos, wrong:state.wrong, updated_at:state.ts};
+    fetch(API + '?on_conflict=sync_code', {
+      method:'POST',
+      headers:{'Authorization':'Bearer ' + PUB, 'Content-Type':'application/json', 'Prefer':'resolution=merge-duplicates,return=minimal'},
+      body:JSON.stringify(body)
+    }).then(function(r){
+      if(!r.ok) throw new Error(String(r.status));
+      setStatus('已同步');
+    }).catch(function(){ setStatus('待同步', true); });
+  }
+
+  function applyRemote(row){
+    var rts = Number(row.updated_at) || 0;
+    var staleWrong = !!(row.wrong && typeof row.wrong === 'object' && !validWrong(row.wrong));
+    if(rts <= state.ts && Object.keys(state.pos).length){
+      if(staleWrong) schedulePush();
+      return false;
+    }
+    state.active = validId(row.active) ? row.active : state.active;
+    state.pos = (row.pos && typeof row.pos === 'object') ? row.pos : {};
+    if(validWrong(row.wrong)) state.wrong = row.wrong;
+    state.ts = rts;
+    saveLocal();
+    renderAll();
+    restoreFrames();
+    sendQuizData();
+    activate(state.active, true);
+    if(staleWrong) schedulePush();
+    return true;
+  }
+
+  function cloudPull(){
+    fetch(API + '?sync_code=eq.' + encodeURIComponent(code), {
+      headers:{'Authorization':'Bearer ' + PUB, 'Accept':'application/json'},
+      cache:'no-store'
+    }).then(function(r){
+      if(!r.ok) throw new Error(String(r.status));
+      return r.json();
+    }).then(function(arr){
+      if(arr && arr.length){ applyRemote(arr[0]); setStatus('已同步'); }
+      else { cloudPush(); }
+    }).catch(function(){ setStatus('离线', true); });
+  }
+
+  window.addEventListener('message', function(e){
+    var d = e.data;
+    if(!d || d.__tabhost !== 1 || !recs[d.doc]) return;
+    if(d.type === 'ready'){
+      var saved = state.pos[d.doc];
+      var y = (saved && Number(saved.y)) ? Number(saved.y) : 0;
+      try{
+        recs[d.doc].frame.contentWindow.postMessage({__tabhost:1, type:'restore', doc:d.doc, y:y}, '*');
+      }catch(err){}
+      return;
+    }
+    if(d.type === 'wrong' && (d.doc === 'exam800' || d.doc === 'wrong')){
+      if(Date.now() < ignoreWrongUntil) return;
+      if(validWrong(d.quiz)){
+        state.wrong = d.quiz;
+        state.ts = Date.now();
+        saveLocal();
+        renderOne('wrong');
+        sendQuizData();
+        schedulePush();
+      }
+      return;
+    }
+    if(d.type === 'wrongReady' && (d.doc === 'exam800' || d.doc === 'wrong')){
+      sendQuizData();
+      return;
+    }
+    if(d.type === 'scroll' && !suppressPush){
+      var y2 = Math.max(0, Number(d.y) || 0);
+      var max = Math.max(0, Number(d.max) || 0);
+      var cur = state.pos[d.doc] || {};
+      cur.y = y2;
+      cur.max = max;
+      state.pos[d.doc] = cur;
+      renderOne(d.doc);
+      state.ts = Date.now();
+      saveLocal();
+      schedulePush();
+    }
+  });
+
+  document.getElementById('syncApply').addEventListener('click', function(){
+    var v = codeInput.value.trim().toUpperCase();
+    if(!v){ codeInput.value = code; return; }
+    if(v === code){ cloudPull(); return; }
+    applyCode(v, true);
+  });
+
+  document.getElementById('syncNew').addEventListener('click', function(){
+    applyCode(genCode(), true);
+  });
+
+  activate(state.active, true);
+  renderAll();
+  if(needsLocalReset){
+    clearLocalProgress();
+    activate(state.active, true);
+  }
+  cloudPull();
+  setInterval(cloudPull, 15000);
+})();
+</script>
+</body>
+</html>
