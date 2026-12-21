@@ -13,6 +13,7 @@
     --shadow:0 1px 3px rgba(16,42,67,.06), 0 8px 24px -12px rgba(16,42,67,.05);
   }
   *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;}
   body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,sans-serif;
     background:var(--bg);color:var(--text);line-height:1.8;-webkit-font-smoothing:antialiased;padding-bottom:60px;}
   .wrap{max-width:900px;margin:0 auto;padding:0 18px;}
@@ -8033,8 +8034,13 @@
   var params = new URLSearchParams(location.search);
   var docId = params.get('doc') || 'doc';
   var cancelReapply = false;
+  var touchActive = false;
   ['wheel','touchstart','keydown','pointerdown'].forEach(function(ev){
     window.addEventListener(ev, function(){ cancelReapply = true; }, {passive:true});
+  });
+  window.addEventListener('touchstart', function(){ touchActive = true; }, {passive:true});
+  ['touchend','touchcancel'].forEach(function(ev){
+    window.addEventListener(ev, function(){ setTimeout(function(){ touchActive = false; }, 300); }, {passive:true});
   });
   function metrics(){
     var d = document.documentElement, b = document.body;
@@ -8066,6 +8072,7 @@
   window.addEventListener('message', function(e){
     var d = e.data;
     if(!d || d.__tabhost !== 1 || d.type !== 'restore' || d.doc !== docId) return;
+    if(touchActive) return;
     var target = Math.max(0, Math.min(Number(d.y) || 0, metrics().max));
     cancelReapply = false;
     window.scrollTo(0, target);
