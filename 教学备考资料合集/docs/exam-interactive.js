@@ -27,6 +27,9 @@
   try{ quiz = normalizeQuiz(JSON.parse(localStorage.getItem(QKEY) || 'null')); }catch(e){}
   try{ localStorage.removeItem('jy.exam.quiz.v1'); }catch(e){}
 
+  function quizSig(q){
+    try{ return JSON.stringify([q.rounds || [], q.attempts || {}, q.results || {}]); }catch(e){ return ''; }
+  }
   function post(type, extra){
     try{
       if(!window.parent || window.parent === window) return;
@@ -325,6 +328,7 @@
   }
 
   function wrongMode(){
+    var keepY = (window.pageYOffset || document.documentElement.scrollTop || 0);
     var wrap = document.querySelector('.wrap');
     wrap.innerHTML = '';
     var r = currentRound();
@@ -339,6 +343,7 @@
       empty.className = 'wrong-empty';
       empty.innerHTML = '<h2>暂无错题</h2><p>先完成全部题目，或当前错题已全部攻克。</p>';
       wrap.appendChild(empty);
+      window.scrollTo(0, keepY);
       return;
     }
 
@@ -372,6 +377,7 @@
         text:q.text, options:q.options, answer:q.answer, explanation:q.explanation, el:card
       });
     });
+    window.scrollTo(0, keepY);
   }
 
   function normalMode(){
@@ -387,9 +393,11 @@
     var d = e.data;
     if(!d || d.__tabhost !== 1) return;
     if(d.type === 'syncData' && d.quiz && (d.doc === 'exam800' || d.doc === 'wrong')){
-      quiz = normalizeQuiz(d.quiz);
+      var incoming = normalizeQuiz(d.quiz);
+      var changed = quizSig(incoming) !== quizSig(quiz);
+      quiz = incoming;
       try{ localStorage.setItem(QKEY, JSON.stringify(quiz)); }catch(err){}
-      if(mode === 'wrong') wrongMode();
+      if(mode === 'wrong' && changed) wrongMode();
     }
   });
 
