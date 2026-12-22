@@ -127,13 +127,14 @@
   }
 
   /* ---------- 反馈与锁定 ---------- */
-  function showFeedback(q, fb, ok, val, locked){
+  function showFeedback(q, fb, ok, val, locked, withExplain){
     var head = '<div class="quiz-verdict ' + (ok ? 'ok' : 'bad') + '">' +
       (ok ? '✓ 回答正确' : '✗ 回答错误') + '</div>';
     var yours = locked && val ? '<div class="quiz-yours">你的答案：<b>' + escapeHtml(val) + '</b></div>' : '';
-    fb.innerHTML = head + yours +
+    var explain = withExplain === false ? '' :
       '<div class="quiz-explain"><b>正确答案：</b>' + escapeHtml(q.answer) +
       (q.explanation ? '<br>' + q.explanation : '') + '</div>';
+    fb.innerHTML = head + yours + explain;
     q.el.classList.add(ok ? 'answered-ok' : 'answered-bad');
     if(locked) q.el.classList.add('locked');
   }
@@ -253,13 +254,18 @@
     var submit = submitButton('确认答案');
     wrap.appendChild(submit);
     q.el.appendChild(wrap);
+    var ansBox = document.createElement('div');
+    ansBox.className = 'fill-ans';
+    ansBox.innerHTML = '<b>参考答案：</b><span>' + escapeHtml(q.answer) + '</span>' +
+      (q.explanation ? '<div class="exp">' + q.explanation + '</div>' : '');
+    q.el.appendChild(ansBox);
     var fb = feedbackBox(q);
     function grade(){
       var val = input.value.trim();
       if(!val) return;
       var ok = answerParts(q.answer).some(function(a){return a === norm(val);});
       input.classList.add(ok ? 'right' : 'wrongpick');
-      showFeedback(q, fb, ok, val, mode === 'wrong');
+      showFeedback(q, fb, ok, val, mode === 'wrong', false);
       record(q, val, ok);
       if(mode === 'wrong'){ lock(input); lock(submit); }
     }
@@ -279,7 +285,7 @@
       btns.forEach(function(b){ if(keys.indexOf(b.dataset.k) >= 0) b.classList.add('sel'); });
     }
     var fb = q.el.querySelector('.quiz-fb');
-    showFeedback(q, fb, !!a.ok, val, mode === 'wrong');
+    showFeedback(q, fb, !!a.ok, val, mode === 'wrong', q.type !== 'F');
     if(mode === 'wrong'){
       btns.forEach(lock);
       lock(input);
