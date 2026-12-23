@@ -1,12 +1,12 @@
-/* 备考预测 800 题 · 交互作答 + 错题集 */
+/* 备考题库 2867 题 · 交互作答 + 错题集 */
 (function(){
   'use strict';
 
   var params = new URLSearchParams(location.search);
   var docId = params.get('doc') || 'exam800';
   var mode = params.get('mode') === 'wrong' ? 'wrong' : 'normal';
-  var QKEY = 'jy.exam.quiz.v2';
-  var QVER = 2;
+  var QKEY = 'jy.exam.quiz.v3';
+  var QVER = 3;
 
   var TYPE_NAME = {S:'单选题', M:'多选题', J:'判断题', F:'填空题'};
   function normalizeQuiz(raw){
@@ -26,6 +26,7 @@
   var quiz = {v:QVER, rounds:[[]], attempts:{}, results:{}};
   try{ quiz = normalizeQuiz(JSON.parse(localStorage.getItem(QKEY) || 'null')); }catch(e){}
   try{ localStorage.removeItem('jy.exam.quiz.v1'); }catch(e){}
+  try{ localStorage.removeItem('jy.exam.quiz.v2'); }catch(e){}
 
   function quizSig(q){
     try{ return JSON.stringify([q.rounds || [], q.attempts || {}, q.results || {}]); }catch(e){ return ''; }
@@ -63,8 +64,8 @@
   [].forEach.call(document.querySelectorAll('.q'), function(el){
     var t = el.dataset.t || '';
     if(!TYPE_NAME[t]) return;
-    var ansEl = el.querySelector('.ansline em');
-    var expEl = el.querySelector('.exp');
+    var ansEl = el.querySelector('.ansline em') || el.querySelector('.fill-ans');
+    var expEl = el.querySelector('.exp') || el.querySelector('.fill-exp');
     var qnEl = el.querySelector('.qn');
     var qtEl = el.querySelector('.qt');
     var group = el.closest('.qgroup');
@@ -296,10 +297,10 @@
   function setup(q){
     var opts = q.el.querySelector('.qopts');
     if(opts) opts.parentNode.removeChild(opts);
+    if(q.type === 'F') return;  /* 填空：答案已填在横线上，下方直接展示解析 */
     if(q.type === 'S') buildButtons(q, false);
     else if(q.type === 'M') buildButtons(q, true);
     else if(q.type === 'J') buildJudge(q);
-    else if(q.type === 'F') buildFill(q);
     var ans = q.el.querySelector('.answrap');
     if(ans) ans.parentNode.removeChild(ans);
   }
@@ -390,7 +391,7 @@
     questions.forEach(setup);
     var tool = document.querySelector('.card .tools');
     if(tool){
-      tool.innerHTML = '<span style="font-size:12px;color:var(--muted)">点击选项作答；多选题选好后点「确认提交」，填空题输入后点「确认答案」。答错的题会进入「错题集」。</span>';
+      tool.innerHTML = '<span style="font-size:12px;color:var(--muted)">单选/判断点选即判；多选题选好后点「确认提交」；填空题答案已填在横线上，下方附解析。答错的题会进入「错题集」。</span>';
     }
   }
 
