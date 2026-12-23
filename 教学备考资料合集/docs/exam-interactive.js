@@ -5,6 +5,7 @@
   var params = new URLSearchParams(location.search);
   var docId = params.get('doc') || 'exam800';
   var mode = params.get('mode') === 'wrong' ? 'wrong' : 'normal';
+  var readOnly = mode === 'normal' && params.get('view') !== 'quiz';
   var QKEY = 'jy.exam.quiz.v3';
   var QVER = 3;
 
@@ -295,6 +296,11 @@
   }
 
   function setup(q){
+    if(readOnly){
+      var aw = q.el.querySelector('.answrap');
+      if(aw) aw.open = true;
+      return;
+    }
     var opts = q.el.querySelector('.qopts');
     if(opts) opts.parentNode.removeChild(opts);
     if(q.type === 'F') return;  /* 填空：答案已填在横线上，下方直接展示解析 */
@@ -391,7 +397,25 @@
     questions.forEach(setup);
     var tool = document.querySelector('.card .tools');
     if(tool){
-      tool.innerHTML = '<span style="font-size:12px;color:var(--muted)">单选/判断点选即判；多选题选好后点「确认提交」；填空题答案已填在横线上，下方附解析。答错的题会进入「错题集」。</span>';
+      if(readOnly){
+        tool.innerHTML = '<span style="font-size:12px;color:var(--muted)">阅读模式：全部答案与解析已展开，暂不作答；填空题答案已填在横线上。</span>' +
+          '<button class="tbtn act2" id="btnQuizMode" type="button">切换到做题模式</button>';
+        var b = document.getElementById('btnQuizMode');
+        if(b) b.addEventListener('click', function(){
+          var u = new URL(location.href);
+          u.searchParams.set('view', 'quiz');
+          location.href = u.toString();
+        });
+      }else{
+        tool.innerHTML = '<span style="font-size:12px;color:var(--muted)">做题模式：单选/判断点选即判；多选题选好后点「确认提交」；填空题答案已填在横线上，下方附解析。答错的题会进入「错题集」。</span>' +
+          '<button class="tbtn act2" id="btnReadMode" type="button">切换到阅读模式</button>';
+        var rb = document.getElementById('btnReadMode');
+        if(rb) rb.addEventListener('click', function(){
+          var u = new URL(location.href);
+          u.searchParams.delete('view');
+          location.href = u.toString();
+        });
+      }
     }
   }
 
