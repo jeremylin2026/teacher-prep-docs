@@ -89,7 +89,7 @@ header{flex:0 0 auto;background:var(--bar);border-bottom:1px solid var(--line);b
   'use strict';
 
   var DOCS = [
-    {id:'exam800',  label:'备考预测 · 800 题', sub:'单选 / 多选 / 判断 / 填空', file:'docs/3-备考预测800题.html'},
+    {id:'exam800',  label:'备考题库 · 2867 题', sub:'单选1529 / 多选448 / 判断716 / 填空174', file:'docs/3-备考预测800题.html'},
     {id:'speech60', label:'小学语文 60 题演讲稿', sub:'师德 · 理念 · 成长', file:'docs/2-小学语文60题演讲稿.html'},
     {id:'template', label:'即席演讲万能模板', sub:'五大题型 · 填空即答', file:'docs/1-即席演讲万能模板.html'},
     {id:'wrong',    label:'错题集', sub:'按题型与板块 · 多轮重做', file:'docs/3-备考预测800题.html', query:'mode=wrong'}
@@ -101,7 +101,7 @@ header{flex:0 0 auto;background:var(--bar);border-bottom:1px solid var(--line);b
 
   var KEY = 'jy.tabbed.docs.v3';
   var CODE_KEY = 'jy.sync.code.v3';
-  var QVER = 2;
+  var QVER = 3;
   function validWrong(w){ return !!(w && typeof w === 'object' && w.v === QVER); }
   var state = {active:'exam800', pos:{}, wrong:{v:QVER, rounds:[[]],attempts:{},results:{}}, ts:0};
   var code = '';
@@ -236,6 +236,7 @@ header{flex:0 0 auto;background:var(--bar);border-bottom:1px solid var(--line);b
     state.ts = 0;
     try{ localStorage.removeItem('jy.exam.quiz.v1'); }catch(e){}
     try{ localStorage.removeItem('jy.exam.quiz.v2'); }catch(e){}
+    try{ localStorage.removeItem('jy.exam.quiz.v3'); }catch(e){}
     saveLocal();
     ignoreWrongUntil = Date.now() + 2500;
     renderAll();
