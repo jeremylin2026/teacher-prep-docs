@@ -398,23 +398,9 @@
     var tool = document.querySelector('.card .tools');
     if(tool){
       if(readOnly){
-        tool.innerHTML = '<span style="font-size:12px;color:var(--muted)">阅读模式：全部答案与解析已展开，暂不作答；填空题答案已填在横线上。</span>' +
-          '<button class="tbtn act2" id="btnQuizMode" type="button">切换到做题模式</button>';
-        var b = document.getElementById('btnQuizMode');
-        if(b) b.addEventListener('click', function(){
-          var u = new URL(location.href);
-          u.searchParams.set('view', 'quiz');
-          location.href = u.toString();
-        });
+        tool.innerHTML = '<span style="font-size:12px;color:var(--muted)">查看题库：全部答案与解析已展开，填空题答案已直接填在横线上。如需作答，请切换到「刷题题库」标签。</span>';
       }else{
-        tool.innerHTML = '<span style="font-size:12px;color:var(--muted)">做题模式：单选/判断点选即判；多选题选好后点「确认提交」；填空题答案已填在横线上，下方附解析。答错的题会进入「错题集」。</span>' +
-          '<button class="tbtn act2" id="btnReadMode" type="button">切换到阅读模式</button>';
-        var rb = document.getElementById('btnReadMode');
-        if(rb) rb.addEventListener('click', function(){
-          var u = new URL(location.href);
-          u.searchParams.delete('view');
-          location.href = u.toString();
-        });
+        tool.innerHTML = '<span style="font-size:12px;color:var(--muted)">刷题题库：单选/判断点选即判；多选题选好后点「确认提交」；填空题答案已填在横线上，下方附解析。答错的题会自动进入「错题集」。</span>';
       }
     }
   }
