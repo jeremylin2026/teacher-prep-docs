@@ -89,7 +89,8 @@ header{flex:0 0 auto;background:var(--bar);border-bottom:1px solid var(--line);b
   'use strict';
 
   var DOCS = [
-    {id:'exam800',  label:'备考题库 · 2867 题', sub:'单选1529 / 多选448 / 判断716 / 填空174', file:'docs/3-备考预测800题.html'},
+    {id:'answer',   label:'查看题库 · 2867 题', sub:'答案与解析全部展开', file:'docs/3-备考预测800题.html', query:'view=answer'},
+    {id:'exam800',  label:'刷题题库 · 2867 题', sub:'作答判题 · 错题自动归集', file:'docs/3-备考预测800题.html', query:'view=quiz'},
     {id:'speech60', label:'小学语文 60 题演讲稿', sub:'师德 · 理念 · 成长', file:'docs/2-小学语文60题演讲稿.html'},
     {id:'template', label:'即席演讲万能模板', sub:'五大题型 · 填空即答', file:'docs/1-即席演讲万能模板.html'},
     {id:'wrong',    label:'错题集', sub:'按题型与板块 · 多轮重做', file:'docs/3-备考预测800题.html', query:'mode=wrong'}
@@ -103,7 +104,7 @@ header{flex:0 0 auto;background:var(--bar);border-bottom:1px solid var(--line);b
   var CODE_KEY = 'jy.sync.code.v3';
   var QVER = 3;
   function validWrong(w){ return !!(w && typeof w === 'object' && w.v === QVER); }
-  var state = {active:'exam800', pos:{}, wrong:{v:QVER, rounds:[[]],attempts:{},results:{}}, ts:0};
+  var state = {active:'answer', pos:{}, wrong:{v:QVER, rounds:[[]],attempts:{},results:{}}, ts:0};
   var code = '';
   var suppressPush = false;
 
@@ -176,7 +177,10 @@ header{flex:0 0 auto;background:var(--bar);border-bottom:1px solid var(--line);b
 
   function renderOne(id){
     var p = 0;
-    if(id === 'wrong'){
+    if(id === 'exam800'){
+      var res = (state.wrong && state.wrong.results) || {};
+      p = Math.min(100, Math.round(Object.keys(res).length / 2867 * 100));
+    }else if(id === 'wrong'){
       var q = state.wrong || {};
       var rounds = q.rounds || [];
       if(rounds.length){
